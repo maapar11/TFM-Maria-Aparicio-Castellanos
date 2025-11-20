@@ -23,7 +23,11 @@ El resto de dependencias se instalan de forma automática.
 
 ## Puesta en marcha
 
-Para inicializar el proyecto, sólo hace falta Docker y ejecutar el comando:
+Para inicializar el proyecto, sólo hace falta dar permisos de ejecución:
+```
+chmod +x setup.sh run_spark_streaming.sh run_kafka_producer.sh shutdown.sh
+```
+tener Docker y ejecutar el script:
 ```
 ./setup.sh
 ```
