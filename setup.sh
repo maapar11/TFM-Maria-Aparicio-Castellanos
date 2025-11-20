@@ -32,28 +32,31 @@ echo "Instalando dependencias Python en el contenedor Spark"
 docker exec -u root spark bash -lc '
   set -e
 
-  if [ "$PWD" != "/workspace" ]; then
-    cd /workspace
-  fi
+  cd /workspace
 
-  export HOME=/root
-
+  echo "[1/3] Instalando pip si es necesario..."
   if ! command -v pip3 >/dev/null 2>&1; then
-    apt-get update -y
-    apt-get install -y python3-pip
+    apt-get update -y && apt-get install -y python3-pip
   fi
 
+  echo "[2/3] Actualizando pip..."
+  pip3 install --upgrade pip
+
+  echo "[3/3] Instalando requirements.txt..."
   pip3 install --no-cache-dir -r requirements.txt
+
+  echo "Dependencias instaladas en Spark correctamente."
 '
+
 
 echo "Estado de los contenedores:"
 docker compose ps
-
-echo "Entorno Docker listo"
-sleep 5
 
 echo "Creando vistas SQL en PostgreSQL..."
 
 docker exec -i postgres psql -U frauduser -d frauddb < sql/create_views.sql
 
 echo "Vistas creadas correctamente."
+
+echo "Entorno Docker listo"
+sleep 5
