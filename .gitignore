@@ -1,0 +1,32 @@
+# Entornos virtuales
+.venv/
+env/
+venv/
+
+
+# Checkpoints Spark y salidas temporales
+data/checkpoints/
+data/streaming_output/
+data/raw/external/creditcard.csv
+
+# Volúmenes Docker
+mongo_data/
+postgres_data/
+
+# Cachés y configs de IDE
+.ivy2/
+.idea/
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Power BI (si decides NO subir el .pbix)
+*.pbix
+
+# Logs
+*.log

@@ -1,0 +1,14 @@
+country,aml_risk_level,risk_score
+ES,low,0.1
+FR,low,0.1
+IT,medium,0.4
+PT,low,0.1
+DE,low,0.1
+UK,low,0.1
+US,medium,0.3
+MX,medium,0.5
+BR,high,0.8
+AR,medium,0.4
+NG,high,0.9
+UA,high,0.9
+RU,high,1.0
